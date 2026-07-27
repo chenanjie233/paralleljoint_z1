@@ -58,8 +58,8 @@ class parallelAnkle:
         self.ra01 = np.array([0.04876, 0, 0.15833])
         self.ra02 = np.array([0.04876, 0, 0.24138])
 
-        self.rb01 = np.array([0.04876, 0.02113, 0.14496])
-        self.rb02 = np.array([0.04876, -0.02349, 0.24994])
+        self.rb01 = np.array([0.04876, 0.02498, 0.15935])
+        self.rb02 = np.array([0.04876, -0.0246, 0.2458])
         self.lbar1 = np.linalg.norm(self.rb01 - self.ra01)#杆长
         self.lbar2 = np.linalg.norm(self.rb02 - self.ra02)
    
@@ -83,14 +83,16 @@ class parallelAnkle:
         self.rab01_y = np.array([0, self.lbar1, 0])#旋转轴
         self.rab02_y = np.array([0, -self.lbar2,  0])
 
-        # self.m01 = -0.564152694177617   #初始零点  短
-        # self.m02 = -0.34945446040261596 #长
+        self.m01 = 0.04080999528324341   #初始零点  短
+        self.m02 = -0.17777792304213386 #长
 
-        self.m01 = 0.0   #初始零点  短
-        self.m02 = 0.0 #长
+        # self.m01 = 0.0   #初始零点  短
+        # self.m02 = 0.0 #长
         
-        self.pitch_range = [ -0.2 , 0.14 ]
-        self.roll_range =  [ -0.08 ,  0.08 ] 
+        # self.pitch_range = [ -0.2 , 0.14 ]
+        # self.roll_range =  [ -0.08 ,  0.08 ] 
+        self.pitch_range = [ -0.4 , 0.4 ]
+        self.roll_range =  [ -0.4 ,  0.4 ] 
 
         print("parallelAnkle init ok")
 
@@ -513,8 +515,8 @@ if __name__=="__main__":
     print("m1,m2: ", m1, m2)
     # pitch = 0.468
     # roll = 0
-    pitch = -0.2
-    roll = -0.08
+    pitch = -0.35
+    roll = -0.2
     m1, m2, _  = parTest.ik(pitch, roll )
     print("m1,m2: ", m1, m2)
     parTest.plotAnklePoint(pitch, roll)

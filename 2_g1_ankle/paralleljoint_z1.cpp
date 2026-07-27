@@ -21,8 +21,8 @@ public:
         ra01 = {0.04876, 0.0, 0.15833};
         ra02 = {0.04876, 0.0, 0.24138};
 
-        rb01 = {0.04876, 0.02113, 0.14496};
-        rb02 = {0.04876, -0.02349, 0.24994};
+        rb01 = {0.04876, 0.02498, 0.15935};
+        rb02 = {0.04876, -0.0246, 0.2458};
         lbar1 = norm(sub(rb01, ra01));
         lbar2 = norm(sub(rb02, ra02));
 
@@ -44,11 +44,11 @@ public:
         rab01_y = {0.0, lbar1, 0.0};
         rab02_y = {0.0, -lbar2, 0.0};
 
-        m01 = -0.564152694177617;
-        m02 = -0.34945446040261596;
+        m01 = 0.04080999528324341;
+        m02 = -0.17777792304213386;
 
-        pitch_range = {-0.2, 0.14};
-        roll_range = {-0.08, 0.08};
+        pitch_range = {-0.35, 0.35};
+        roll_range = {-0.2, 0.2};
     }
 
     Mat3 RyPlot(double pitch) const {
@@ -189,7 +189,7 @@ private:
 // int main() {
 //     ParallelAnkle par;
 
-//     const auto ik0 = par.ik(0.0, 0.0); //输入换关节位置 pitch, roll，输出换关节角度 theta1, theta2 和 error_state
+//     const auto ik0 = par.ik(0.35, -0.2); //输入换关节位置 pitch, roll，输出换关节角度 theta1, theta2 和 error_state
 //     std::cout << "ik(0,0): theta1=" << ik0.theta1 << ", theta2=" << ik0.theta2
 //               << ", state=" << ik0.error_state << '\n';
 
